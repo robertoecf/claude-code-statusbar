@@ -7,7 +7,15 @@ set -euo pipefail
 CLAUDE_DIR="${HOME}/.claude"
 SCRIPT_DEST="${CLAUDE_DIR}/statusline-command.sh"
 SETTINGS="${CLAUDE_DIR}/settings.json"
-SOURCE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# Resolve symlinks (npm bin is symlinked into node_modules/.bin)
+_src="${BASH_SOURCE[0]}"
+while [ -h "${_src}" ]; do
+  _dir="$(cd -P "$(dirname "${_src}")" && pwd)"
+  _src="$(readlink "${_src}")"
+  [[ "${_src}" != /* ]] && _src="${_dir}/${_src}"
+done
+SOURCE_DIR="$(cd -P "$(dirname "${_src}")" && pwd)"
 
 command -v jq >/dev/null 2>&1 || { echo "error: jq is required (brew install jq)" >&2; exit 1; }
 

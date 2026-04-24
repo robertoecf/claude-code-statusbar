@@ -25,16 +25,23 @@ The rate-limit segments only appear for Claude Pro/Max subscribers and only afte
 
 Requires `jq` (`brew install jq` on macOS).
 
+**Option 1 — npx (recommended)**
+
 ```bash
-# 1) Copy the script
-mkdir -p ~/.claude
+npx @robertoecf/claude-code-statusbar
+```
+
+Installs the script to `~/.claude/statusline-command.sh` and merges the `statusLine` entry into `~/.claude/settings.json` (without clobbering your other settings).
+
+**Option 2 — manual**
+
+```bash
 curl -fsSL https://raw.githubusercontent.com/robertoecf/claude-code-statusbar/main/statusline-command.sh \
   -o ~/.claude/statusline-command.sh
 chmod +x ~/.claude/statusline-command.sh
-
-# 2) Wire it up in ~/.claude/settings.json
-#    Add this object (or merge with your existing settings):
 ```
+
+Then add to `~/.claude/settings.json`:
 
 ```json
 {
@@ -45,7 +52,7 @@ chmod +x ~/.claude/statusline-command.sh
 }
 ```
 
-Restart Claude Code. The statusline appears at the bottom of the CLI.
+Restart Claude Code. The statusbar appears at the bottom of the CLI.
 
 ## Design choices
 

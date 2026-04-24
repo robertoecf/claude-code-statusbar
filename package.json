@@ -1,0 +1,40 @@
+{
+  "name": "@robertoecf/claude-code-statusbar",
+  "version": "0.1.0",
+  "description": "Minimal information-dense statusbar for Claude Code. Shows dir, git, model, context, and rate-limit windows with live time-until-reset.",
+  "bin": {
+    "claude-code-statusbar": "install.sh"
+  },
+  "files": [
+    "statusline-command.sh",
+    "install.sh",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "claude-code",
+    "claude",
+    "statusline",
+    "statusbar",
+    "cli",
+    "rate-limits",
+    "tui"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/robertoecf/claude-code-statusbar.git"
+  },
+  "homepage": "https://github.com/robertoecf/claude-code-statusbar#readme",
+  "bugs": {
+    "url": "https://github.com/robertoecf/claude-code-statusbar/issues"
+  },
+  "author": "Roberto Freitas",
+  "license": "MIT",
+  "os": [
+    "darwin",
+    "linux"
+  ],
+  "engines": {
+    "node": ">=14"
+  }
+}
